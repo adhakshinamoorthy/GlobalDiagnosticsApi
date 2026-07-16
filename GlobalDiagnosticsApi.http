@@ -1,0 +1,21 @@
+@GlobalDiagnosticsApi_HostAddress = http://localhost:5034
+
+### Normal request
+GET {{GlobalDiagnosticsApi_HostAddress}}/api/demo/fast
+Accept: application/json
+
+### Simulated slow request (watch the elapsed time in application logs)
+GET {{GlobalDiagnosticsApi_HostAddress}}/api/demo/slow?delayMs=1000
+Accept: application/json
+
+### Expected 400 ProblemDetails response
+GET {{GlobalDiagnosticsApi_HostAddress}}/api/demo/slow?delayMs=-1
+Accept: application/json
+
+### Expected 404 ProblemDetails response
+GET {{GlobalDiagnosticsApi_HostAddress}}/api/demo/not-found
+Accept: application/json
+
+### Expected 500 ProblemDetails response
+GET {{GlobalDiagnosticsApi_HostAddress}}/api/demo/crash
+Accept: application/json
